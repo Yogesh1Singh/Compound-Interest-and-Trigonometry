@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Math Project – Combined Templates</title>
+<style>
+  * { box-sizing: border-box; font-family: Calibri, sans-serif; }
+  body { background:#f6f8fb; padding:20px; color:#333; font-size:27px; font-weight:bold; }
+  .container { display:flex; flex-direction:column; gap:60px; max-width:1200px; margin:auto; }
+  .card { background:#fff; padding:20px; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .step { margin:10px 0; padding:8px; background:#f1f1f1; border-left:4px solid #007bff; border-radius:5px; }
+  .highlight { background:#1BAD83; color:#fff; padding:4px 12px; border-radius:6px; }
+  .math-box { border-radius:12px; padding:10px 20px; margin:10px 0; font-weight:bold; display:inline-block; text-align:center; }
+  .fraction { display:flex; flex-direction:column; align-items:center; }
+  .line-by { width:40px; height:3px; background:gray; }
+  .answer-box { font-size:30px; background-color:#1BAD83; color:white; padding:6px 20px; border-radius:10px; font-weight:bold; margin-left:10px; }
+  /* Trigonometry diagram */
+  .triangle-diagram { position:relative; width:240px; height:140px; margin:40px auto; }
+  .side.ab { position:absolute; left:0; bottom:0; width:4px; height:140px; background:black; }
+  .side.bc { position:absolute; left:0; bottom:0; width:240px; height:4px; background:black; }
+  .side-ac-line { position:absolute; left:0; bottom:0; }
+  .label { position:absolute; font-weight:bold; background:white; padding:2px 6px; border-radius:6px; box-shadow:3px 3px 4px rgba(181,181,181,1.5); color:black; }
+  .point-a { top:-20px; left:-15px; background:#ED8392; }
+  .point-b { bottom:-25px; left:-15px; background:#7BC3EC; }
+  .point-c { bottom:-25px; right:-15px; background:#B7F3F0; }
+  .dimension { position:absolute; background:white; padding:2px 6px; border-radius:10px; box-shadow:3px 3px 4px rgba(181,181,181,1.5); }
+  .ab-label { left:-40px; top:45px; background:linear-gradient(to top,#F5FAFF,#3399FF); }
+  .bc-label { bottom:-35px; left:90px; background:linear-gradient(to top,#F9FAD6,#F3DDFF); }
+  .ac-label { top:40px; right:90px; background:linear-gradient(to top,#F3DDFF,#FEB78A); }
+</style>
+</head>
+<body>
+<h1>📘 Math Project – Combined Templates</h1>
+<div class="container">
+
+  <!-- Compound Interest Card -->
+  <div class="card">
+    <h2>💰 Compound Interest</h2>
+    <div class="step">Principal: <input type="number" id="ciP" value="12000"> | Rate: <input type="number" id="ciR" value="20"> | Years: <input type="number" id="ciN" value="3"></div>
+    <button onclick="calculateCI()">Calculate CI</button>
+    <div class="step">Amount: <span class="highlight" id="ciAmount">0</span></div>
+    <div class="step">Compound Interest: <span class="highlight" id="ciResult">0</span></div>
+  </div>
+
+  <!-- Trigonometry Card -->
+  <div class="card">
+    <h2>📐 Trigonometry – Pythagorean Triplet</h2>
+    <div class="step">Sides: AB <input type="number" id="ab" value="7">, BC <input type="number" id="bc" value="24">, AC <input type="number" id="ac" value="25"></div>
+    <button onclick="calculateTrig()">Calculate (Sec C + Cot A)</button>
+    <div class="triangle-diagram">
+      <div class="side ab"></div>
+      <div class="side bc"></div>
+      <svg class="side-ac-line" width="240" height="140">
+        <polygon points="0,140 0,0 240,140" fill="rgba(173,216,230,0.2)" />
+        <line x1="0" y1="0" x2="240" y2="140" stroke="black" stroke-width="4" />
+      </svg>
+      <div class="label point-a">A</div>
+      <div class="label point-b">B</div>
+      <div class="label point-c">C</div>
+      <div class="dimension ab-label" id="abLabel">AB</div>
+      <div class="dimension bc-label" id="bcLabel">BC</div>
+      <div class="dimension ac-label" id="acLabel">AC</div>
+    </div>
+    <div class="step">Result: <span class="answer-box" id="trigResult">0</span></div>
+  </div>
+
+</div>
+
+<script>
+function calculateCI() {
+  const P = parseFloat(document.getElementById("ciP").value);
+  const r = parseFloat(document.getElementById("ciR").value);
+  const n = parseFloat(document.getElementById("ciN").value);
+
+  const A = P * Math.pow(1 + r/100, n);
+  const CI = A - P;
+
+  document.getElementById("ciAmount").innerText = A.toFixed(2);
+  document.getElementById("ciResult").innerText = CI.toFixed(2);
+}
+
+function calculateTrig() {
+  const AB = parseFloat(document.getElementById("ab").value);
+  const BC = parseFloat(document.getElementById("bc").value);
+  const AC = parseFloat(document.getElementById("ac").value);
+
+  const secC = AC / BC;
+  const cotA = AB / BC;
+  const result = secC + cotA;
+
+  document.getElementById("abLabel").innerText = AB;
+  document.getElementById("bcLabel").innerText = BC;
+  document.getElementById("acLabel").innerText = AC;
+
+  document.getElementById("trigResult").innerText = result.toFixed(2);
+}
+</script>
+</body>
+</html>
